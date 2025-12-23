@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Khushi Hospitality Services LLC</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      line-height: 1.6;
+      color: #333;
+      background-color: #fefefe;
+      scroll-behavior: smooth;
+    }
+
+    a { text-decoration: none; color: inherit; }
+
+    /* Header */
+    header {
+      background: #0d0d0d;
+      color: white;
+      padding: 20px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      transition: all 0.3s ease;
+    }
+
+    header.shrink {
+      padding: 10px 40px;
+      background: rgba(13,13,13,0.95);
+      box-shadow: 0 2px 15px rgba(0, 0, 0, 0.3);
+    }
+
+    header .logo h2 { font-weight: 700; letter-spacing: 1px; }
+
+    header nav a {
+      margin-left: 25px;
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+
+    header nav a:hover { color: #f1c40f; }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+        url('https://images.unsplash.com/photo-1578683010236-d716f9a3f461?auto=format&fit=crop&w=1600&q=80')
+        center/cover no-repeat;
+      color: white;
+      text-align: center;
+      padding: 160px 20px;
+      animation: fadeIn 1s ease-out;
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+      margin-bottom: 15px;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      max-width: 700px;
+      margin: 0 auto;
+      color: #eee;
+    }
+
+    /* Section Titles */
+    section h2 {
+      text-align: center;
+      font-size: 2rem;
+      margin-bottom: 40px;
+      position: relative;
+      color: #111;
+    }
+
+    section h2::after {
+      content: '';
+      display: block;
+      width: 60px;
+      height: 4px;
+      background: #f1c40f;
+      margin: 10px auto 0;
+      border-radius: 2px;
+    }
+
+    /* Services */
+    .services {
+      padding: 100px 40px;
+      background: #f8f8f8;
+    }
+
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 35px;
+    }
+
+    .service-card {
+      position: relative;
+      height: 350px;
+      border-radius: 15px;
+      overflow: hidden;
+      color: white;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      text-align: center;
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+      opacity: 0;
+      transform: translateY(50px);
+    }
+
+    .service-card.visible {
+      opacity: 1;
+      transform: translateY(0);
+      transition: all 0.8s ease;
+    }
+
+    .service-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      transition: all 0.4s ease;
+    }
+
+    .service-card:hover::before { background: rgba(0, 0, 0, 0.35); }
+
+    .service-card:hover {
+      transform: scale(1.03);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    .service-content {
+      position: relative;
+      padding: 20px;
+      z-index: 2;
+    }
+
+    .service-card h3 { font-size: 1.3rem; color: #f1c40f; margin-bottom: 10px; }
+
+    .service-card p {
+      font-size: 0.95rem;
+      color: #eee;
+      line-height: 1.5;
+      max-width: 90%;
+      margin: 0 auto;
+    }
+
+    .whatsapp-btn {
+      background: #25D366;
+      color: white !important;
+      padding: 8px 18px;
+      border-radius: 30px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      display: inline-block;
+      margin-top: 12px;
+      transition: background 0.3s ease, transform 0.3s ease;
+    }
+
+    .whatsapp-btn:hover {
+      background: #20b857;
+      transform: scale(1.05);
+    }
+
+    /* Background images */
+.cleaner { 
+  background: url('https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=1000&q=80') center/cover no-repeat;
+}    .maid { background: url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1000&q=80') center/cover no-repeat; }
+    .waiter { background: url('https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=1000&q=80') center/cover no-repeat; }
+    .crew { background: url('https://images.unsplash.com/photo-1573495627361-d9b87960b12d?auto=format&fit=crop&w=1000&q=80') center/cover no-repeat; }
+    .event { background: url('https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=1000&q=80') center/cover no-repeat; }
+    .video { background: url('https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1000&q=80') center/cover no-repeat; }
+
+    /* About */
+    .about, .contact {
+      padding: 80px 40px;
+      text-align: center;
+      opacity: 0;
+      transform: translateY(60px);
+      transition: all 0.8s ease;
+    }
+    .about.visible, .contact.visible { opacity: 1; transform: translateY(0); }
+    .about p, .contact p { max-width: 800px; margin: 0 auto; color: #555; font-size: 1.05rem; }
+
+    /* Contact */
+    .contact { background: #f9f9f9; }
+
+    /* Scroll + Floating Buttons */
+    #scrollTopBtn {
+      position: fixed;
+      bottom: 25px;
+      right: 25px;
+      background: #f1c40f;
+      color: #000;
+      border: none;
+      border-radius: 50%;
+      width: 45px;
+      height: 45px;
+      font-size: 20px;
+      cursor: pointer;
+      display: none;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      transition: all 0.3s ease;
+    }
+    #scrollTopBtn:hover { background: #d4ac0d; transform: translateY(-4px); }
+
+    #whatsappFloat {
+      position: fixed;
+      bottom: 80px;
+      right: 25px;
+      background: #25D366;
+      color: white;
+      border-radius: 50%;
+      width: 50px;
+      height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      text-decoration: none;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+      transition: all 0.3s ease;
+      z-index: 999;
+    }
+    #whatsappFloat:hover { transform: scale(1.1); background: #20b857; }
+
+    /* Modal Styles */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 2000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.6);
+    }
+
+    .modal-content {
+      background: #fff;
+      margin: 10% auto;
+      padding: 25px;
+      border-radius: 10px;
+      width: 90%;
+      max-width: 450px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+      animation: fadeIn 0.4s ease;
+    }
+
+    .modal-content h2 { text-align: center; margin-bottom: 10px; color: #222; }
+    .modal-content label { display: block; margin: 10px 0 5px; font-weight: 600; color: #333; }
+    .modal-content input, .modal-content textarea {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 15px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.95rem;
+    }
+
+    #submitBtn {
+      background: #25D366;
+      color: white;
+      border: none;
+      padding: 10px 25px;
+      border-radius: 30px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: block;
+      margin: 10px auto 0;
+    }
+    #submitBtn:hover { background: #20b857; transform: scale(1.05); }
+
+    .close {
+      color: #aaa;
+      float: right;
+      font-size: 28px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .close:hover { color: #000; }
+
+    footer {
+      background: #0d0d0d;
+      color: white;
+      text-align: center;
+      padding: 25px;
+      font-size: 0.9rem;
+    }
+
+    @keyframes fadeIn { from {opacity:0;} to {opacity:1;} }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="logo"><h2>Khushi Hospitality</h2></div>
+    <nav>
+      <a href="#services">Services</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1>Welcome to Khushi Hospitality Services LLC</h1>
+    <p>Delivering happiness through trusted, professional hospitality staffing and event services across the UAE.</p>
+  </section>
+
+  <section id="services" class="services">
+    <h2>Apply for Service</h2>
+    <div class="service-grid">
+      <div class="service-card cleaner"><div class="service-content"><h3>Cleaner Supply</h3><p>Professional cleaning staff for homes, offices, and commercial spaces.</p><a href="#" class="whatsapp-btn">Apply via WhatsApp</a></div></div>
+      <div class="service-card maid"><div class="service-content"><h3>House Maid Supply</h3><p>Reliable housemaids trained to deliver exceptional home care and support.</p><a href="#" class="whatsapp-btn">Apply via WhatsApp</a></div></div>
+      <div class="service-card waiter"><div class="service-content"><h3>Waiter & Waitress</h3><p>Experienced hospitality staff for restaurants, events, and private functions.</p><a href="#" class="whatsapp-btn">Apply via WhatsApp</a></div></div>
+      <div class="service-card crew"><div class="service-content"><h3>Crew Members</h3><p>Skilled crew for hospitality, events, and corporate support services.</p><a href="#" class="whatsapp-btn">Apply via WhatsApp</a></div></div>
+      <div class="service-card event"><div class="service-content"><h3>Event Organizer</h3><p>End-to-end event planning and execution for a seamless experience.</p><a href="#" class="whatsapp-btn">Apply via WhatsApp</a></div></div>
+      <div class="service-card video"><div class="service-content"><h3>Videography</h3><p>Professional videography and media coverage for all occasions.</p><a href="#" class="whatsapp-btn">Apply via WhatsApp</a></div></div>
+    </div>
+  </section>
+
+  <section id="about" class="about">
+    <h2>About Us</h2>
+    <p>Khushi Hospitality Services LLC provides top-tier hospitality staffing and event management solutions across the UAE. Our mission is to combine happiness, excellence, and professionalism, ensuring every client receives reliable, tailored, and efficient service to meet their unique needs.</p>
+  </section>
+
+  <section id="contact" class="contact">
+    <h2>Contact Us</h2>
+    <p>📍 <strong>Address:</strong> Office C1802-61, Ontario Tower, Business Bay, Dubai</p>
+    <p>📞 <strong>Phone:</strong> <a href="tel:+971526782651">+971 52 678 2651</a></p>
+    <p>✉️ <strong>Email:</strong> <a href="mailto:info@khushihospitality.com">info@khushihospitality.com</a></p>
+  </section>
+
+  <footer>
+    &copy; 2025 Khushi Hospitality Services LLC. All Rights Reserved.
+  </footer>
+
+  <!-- Floating WhatsApp + Scroll Button -->
+  <a id="whatsappFloat" href="https://wa.me/971526782651?text=Hi%2C%20I%20would%20like%20to%20inquire%20about%20job%20opportunities%20provided-by%20Khushi%20Hospitality." target="_blank">💬</a>
+  <button id="scrollTopBtn">↑</button>
+
+  <!-- Modal -->
+  <div id="applyModal" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <h2>Apply Now</h2>
+      <p id="jobTitle" style="font-weight:600; margin-bottom:15px;"></p>
+      <form id="applyForm">
+        <label>Full Name:</label>
+        <input type="text" id="name" required placeholder="Enter your full name">
+
+        <label>Email:</label>
+        <input type="email" id="email" required placeholder="Enter your email">
+
+        <label>Phone Number:</label>
+        <input type="tel" id="phone" required placeholder="Enter your phone number">
+
+        <label>Address:</label>
+        <textarea id="address" required placeholder="Enter your address"></textarea>
+
+        <button type="submit" id="submitBtn">Submit & Send via WhatsApp</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // ===== Scroll Animations =====
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.2 });
+    document.querySelectorAll('.service-card, .about, .contact').forEach(el => observer.observe(el));
+
+    // ===== Scroll to Top =====
+    const scrollTopBtn = document.getElementById("scrollTopBtn");
+    window.addEventListener("scroll", () => {
+      scrollTopBtn.style.display = window.scrollY > 400 ? "block" : "none";
+    });
+    scrollTopBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+
+    // ===== Shrink Header =====
+    const header = document.querySelector("header");
+    window.addEventListener("scroll", () => {
+      header.classList.toggle("shrink", window.scrollY > 50);
+    });
+
+    // ===== Modal + WhatsApp Form =====
+    const modal = document.getElementById("applyModal");
+    const closeBtn = document.querySelector(".close");
+    const form = document.getElementById("applyForm");
+    const jobTitleText = document.getElementById("jobTitle");
+    let selectedJob = "";
+
+    // Open modal when Apply button clicked
+    document.querySelectorAll(".whatsapp-btn").forEach(btn => {
+      btn.addEventListener("click", e => {
+        e.preventDefault();
+        selectedJob = btn.closest(".service-card").querySelector("h3").innerText;
+        jobTitleText.innerText = `Position: ${selectedJob}`;
+        modal.style.display = "block";
+      });
+    });
+
+    // Close modal
+    closeBtn.onclick = () => modal.style.display = "none";
+    window.onclick = e => { if (e.target === modal) modal.style.display = "none"; };
+
+    // Submit form -> open WhatsApp
+    form.addEventListener("submit", e => {
+      e.preventDefault();
+      const name = encodeURIComponent(document.getElementById("name").value);
+      const email = encodeURIComponent(document.getElementById("email").value);
+      const phone = encodeURIComponent(document.getElementById("phone").value);
+      const address = encodeURIComponent(document.getElementById("address").value);
+      const message = 
+        `Hi, my name is ${name}.%0A` +
+        `I would like to apply for the ${selectedJob} position.%0A%0A` +
+        `Email: ${email}%0APhone: ${phone}%0AAddress: ${address}`;
+      const whatsappURL = `https://wa.me/971526782651?text=${message}`;
+      window.open(whatsappURL, "_blank");
+      modal.style.display = "none";
+      form.reset();
+    });
+  </script>
+</body>
+</html>

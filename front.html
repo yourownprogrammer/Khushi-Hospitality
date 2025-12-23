@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Khushi Hospitality Services LLC</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- External CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <header>
+    <div class="logo"><h2>Khushi Hospitality</h2></div>
+    <nav>
+      <a href="#services">Services</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1>Welcome to Khushi Hospitality Services LLC</h1>
+    <p>Delivering happiness through trusted, professional hospitality staffing and event services across the UAE.</p>
+  </section>
+
+  <section id="services" class="services">
+    <h2>Apply for Service</h2>
+    <div class="service-grid">
+      <div class="service-card cleaner"><div class="service-content"><h3>Cleaner Supply</h3><p>Professional cleaning staff for homes, offices, and commercial spaces.</p><a href="#" class="whatsapp-btn">Apply via WhatsApp</a></div></div>
+      <div class="service-card maid"><div class="service-content"><h3>House Maid Supply</h3><p>Reliable housemaids trained to deliver exceptional home care and support.</p><a href="#" class="whatsapp-btn">Apply via WhatsApp</a></div></div>
+      <div class="service-card waiter"><div class="service-content"><h3>Waiter & Waitress</h3><p>Experienced hospitality staff for restaurants, events, and private functions.</p><a href="#" class="whatsapp-btn">Apply via WhatsApp</a></div></div>
+      <div class="service-card crew"><div class="service-content"><h3>Crew Members</h3><p>Skilled crew for hospitality, events, and corporate support services.</p><a href="#" class="whatsapp-btn">Apply via WhatsApp</a></div></div>
+      <div class="service-card event"><div class="service-content"><h3>Event Organizer</h3><p>End-to-end event planning and execution for a seamless experience.</p><a href="#" class="whatsapp-btn">Apply via WhatsApp</a></div></div>
+      <div class="service-card video"><div class="service-content"><h3>Videography</h3><p>Professional videography and media coverage for all occasions.</p><a href="#" class="whatsapp-btn">Apply via WhatsApp</a></div></div>
+    </div>
+  </section>
+
+  <section id="about" class="about">
+    <h2>About Us</h2>
+    <p>Khushi Hospitality Services LLC provides top-tier hospitality staffing and event management solutions across the UAE. Our mission is to combine happiness, excellence, and professionalism, ensuring every client receives reliable, tailored, and efficient service to meet their unique needs.</p>
+  </section>
+
+  <section id="contact" class="contact">
+    <h2>Contact Us</h2>
+    <p>📍 <strong>Address:</strong> Office C1802-61, Ontario Tower, Business Bay, Dubai</p>
+    <p>📞 <strong>Phone:</strong> <a href="tel:+971526782651">+971 52 678 2651</a></p>
+    <p>✉️ <strong>Email:</strong> <a href="mailto:info@khushihospitality.com">info@khushihospitality.com</a></p>
+  </section>
+
+  <footer>
+    &copy; 2025 Khushi Hospitality Services LLC. All Rights Reserved.
+  </footer>
+
+  <!-- Floating WhatsApp + Scroll Button -->
+  <a id="whatsappFloat" href="https://wa.me/971526782651?text=Hi%2C%20I%20would%20like%20to%20inquire%20about%20job%20opportunities%20provided-by%20Khushi%20Hospitality." target="_blank">💬</a>
+  <button id="scrollTopBtn">↑</button>
+
+  <!-- Modal -->
+  <div id="applyModal" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <h2>Apply Now</h2>
+      <p id="jobTitle" style="font-weight:600; margin-bottom:15px;"></p>
+  <form id="applyForm">
+  <label>Full Name:</label>
+  <input type="text" id="name" required placeholder="Enter your full name">
+  <small class="error" id="nameError"></small>
+
+  <div class="row">
+    <div class="col">
+      <label>Email:</label>
+      <input type="email" id="email" required placeholder="Enter your email">
+      <small class="error" id="emailError"></small>
+    </div>
+
+    <div class="col">
+      <label>Mobile Number:</label>
+      <input type="tel" id="phone" required placeholder="Enter mobile number">
+      <small class="error" id="phoneError"></small>
+    </div>
+  </div>
+
+  <label>Address:</label>
+  <!-- 🔴 CHANGE type="tel" → type="text" -->
+  <input type="text" id="address" required placeholder="Enter your address">
+  <small class="error" id="addressError"></small>
+
+  <label>Description :</label>
+  <textarea id="description" required placeholder="Mention your experience in hospitality or event services"></textarea>
+  <small class="error" id="descriptionError"></small>
+
+  <label>Time Availability:</label>
+  <input type="text" id="availability" required placeholder="e.g. 9 AM – 6 PM, Weekends only, Flexible, etc.">
+  <small class="error" id="availabilityError"></small>
+
+  <button type="submit" id="submitBtn">Submit & Send via WhatsApp</button>
+</form>
+
+    </div>
+  </div>
+
+  <!-- External JavaScript -->
+  <script src="js.js"></script>
+    <script src="validation.js"></script>
+
+
+</body>
+</html>
+
